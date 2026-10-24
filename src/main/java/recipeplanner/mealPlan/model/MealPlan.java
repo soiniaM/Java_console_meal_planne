@@ -15,6 +15,10 @@ public class MealPlan {
         this.mealType = mealType;
     }
 
+    public int getMealPlanId() {
+        return mealPlanId;
+    }
+
     public void setMealPlanId(int mealPlanId) {
         this.mealPlanId = mealPlanId;
     }
