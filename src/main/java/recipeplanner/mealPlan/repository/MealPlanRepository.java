@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class MealPlanRepository implements  IMealRepository{
-    MealPlanCsvManager mealPlanCsvManager =new MealPlanCsvManager();
+   private final MealPlanCsvManager mealPlanCsvManager =new MealPlanCsvManager();
 
     @Override
     public MealPlan save(MealPlan mealPlan) {

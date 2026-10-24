@@ -7,11 +7,11 @@ import recipeplanner.mealPlan.model.Recipe;
 import java.util.Optional;
 
 public class RecipeRepository implements IRecipeRepository{
-    RecipeCsvManager recipeCsvManager = new RecipeCsvManager();
-    IingredientRepository ingredientRepository = new IngredientRepository();
+   private final RecipeCsvManager recipeCsvManager = new RecipeCsvManager();
+   private final IingredientRepository ingredientRepository = new IngredientRepository();
+
     @Override
     public Recipe save(Recipe recipe) {
-
         //save imply writing in file and updating the static collection
         recipeCsvManager.writeRecipeInFile(recipe);
         AppData.recipes.add(recipe);

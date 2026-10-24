@@ -5,7 +5,7 @@ import recipeplanner.mealPlan.infrastructure.IngredientCsvManager;
 import recipeplanner.mealPlan.model.Ingredient;
 
 public class IngredientRepository implements IingredientRepository {
-    IngredientCsvManager ingredientCsvManager = new IngredientCsvManager();
+   private final IngredientCsvManager ingredientCsvManager = new IngredientCsvManager();
 
     @Override
     public Ingredient save(Ingredient ingredient) {

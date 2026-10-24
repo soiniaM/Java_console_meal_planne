@@ -12,7 +12,7 @@ import java.util.List;
 
 public class IngredientCsvManager {
 
-    public final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/ingredients.csv");
+    private final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/ingredients.csv");
 
     public List<Ingredient> loadIngredients() {
         List<Ingredient>ingredients = new ArrayList<>();

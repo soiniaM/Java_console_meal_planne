@@ -15,7 +15,7 @@ public class AppData {
     public static List<Ingredient> ingredients = new ArrayList<>();
     public static List<MealPlan> mealPlans = new ArrayList<>();
 
-   private final MealPlanCsvManager mealPlanCsvReader =new MealPlanCsvManager();
+    private final MealPlanCsvManager mealPlanCsvReader =new MealPlanCsvManager();
     private final RecipeCsvManager recipeCsvReader =new RecipeCsvManager();
     private final IngredientCsvManager ingredientCsvReader =new IngredientCsvManager();
 
