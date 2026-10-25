@@ -10,7 +10,17 @@ import java.nio.file.Paths;
 import java.util.*;
 
 public class RecipeCsvManager {
-    public final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/recipes.csv");
+    private final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/recipes.csv");
+    private static  RecipeCsvManager instance;
+
+    private  RecipeCsvManager() {}
+
+    public static RecipeCsvManager getInstance() {
+        if (instance==null){
+            instance = new RecipeCsvManager();
+        }
+        return instance;
+    }
 
     public  Set<Recipe> loadRecipesFromCsv(){
 

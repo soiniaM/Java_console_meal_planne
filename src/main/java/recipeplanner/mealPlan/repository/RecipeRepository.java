@@ -1,17 +1,29 @@
 package recipeplanner.mealPlan.repository;
 
 import recipeplanner.mealPlan.infrastructure.AppData;
+import recipeplanner.mealPlan.infrastructure.IngredientCsvManager;
 import recipeplanner.mealPlan.infrastructure.RecipeCsvManager;
 import recipeplanner.mealPlan.model.Recipe;
 
 import java.util.Optional;
 
 public class RecipeRepository implements IRecipeRepository{
-    RecipeCsvManager recipeCsvManager = new RecipeCsvManager();
-    IingredientRepository ingredientRepository = new IngredientRepository();
+
+    private static IRecipeRepository instance;
+    private final IingredientRepository ingredientRepository = IngredientRepository.getInstance();
+    private final RecipeCsvManager recipeCsvManager= RecipeCsvManager.getInstance();
+
+    private RecipeRepository() {}
+
+    public static IRecipeRepository getInstance() {
+        if (instance==null){
+            instance = new RecipeRepository();
+        }
+        return instance;
+    }
+
     @Override
     public Recipe save(Recipe recipe) {
-
         //save imply writing in file and updating the static collection
         recipeCsvManager.writeRecipeInFile(recipe);
         AppData.recipes.add(recipe);

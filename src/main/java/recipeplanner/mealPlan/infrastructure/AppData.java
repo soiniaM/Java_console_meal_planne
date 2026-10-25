@@ -15,13 +15,9 @@ public class AppData {
     public static List<Ingredient> ingredients = new ArrayList<>();
     public static List<MealPlan> mealPlans = new ArrayList<>();
 
-   private final MealPlanCsvManager mealPlanCsvReader =new MealPlanCsvManager();
-    private final RecipeCsvManager recipeCsvReader =new RecipeCsvManager();
-    private final IngredientCsvManager ingredientCsvReader =new IngredientCsvManager();
-
     public  void loadAllDataFromFile() {
-        recipes = recipeCsvReader.loadRecipesFromCsv();
-        ingredients = ingredientCsvReader.loadIngredients();
-        mealPlans = mealPlanCsvReader.loadMealPlan();
+        recipes = RecipeCsvManager.getInstance().loadRecipesFromCsv();
+        ingredients = IngredientCsvManager.getInstance().loadIngredients();
+        mealPlans = MealPlanCsvManager.getInstance().loadMealPlan();
     }
 }
