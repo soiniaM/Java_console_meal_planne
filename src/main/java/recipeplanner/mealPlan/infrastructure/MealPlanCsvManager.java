@@ -18,6 +18,9 @@ import java.util.Optional;
 
 public class MealPlanCsvManager {
     private final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/meal_plans.csv");
+    IRecipeRepository recipeRepository = RecipeRepository.getInstance();
+
+
     private static MealPlanCsvManager instance;
 
     private MealPlanCsvManager() {
@@ -31,7 +34,6 @@ public class MealPlanCsvManager {
     }
 
     public List<MealPlan> loadMealPlan() {
-        IRecipeRepository recipeRepository = new RecipeRepository();
         List<MealPlan> mealPlans = new ArrayList<>();
         List<String[]> fileContent = Tools.readCsvFile(path);
 
