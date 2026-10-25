@@ -18,6 +18,17 @@ import java.util.Optional;
 
 public class MealPlanCsvManager {
     private final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/meal_plans.csv");
+    private static MealPlanCsvManager instance;
+
+    private MealPlanCsvManager() {
+    }
+
+    public static MealPlanCsvManager getInstance() {
+        if (instance == null) {
+            instance = new MealPlanCsvManager();
+        }
+        return instance;
+    }
 
     public List<MealPlan> loadMealPlan() {
         IRecipeRepository recipeRepository = new RecipeRepository();
@@ -33,11 +44,11 @@ public class MealPlanCsvManager {
             MealType mealType = MealType.valueOf(parts[3].trim().toUpperCase());
 
             Optional<Recipe> recipe = recipeRepository.findById(recipeId);
-            if (recipe.isPresent() ){
+            if (recipe.isPresent()) {
                 MealPlan mealPlan = new MealPlan(date, recipeId, mealType);
                 mealPlan.setMealPlanId(mealPlanId);
                 mealPlans.add(mealPlan);
-            }else {
+            } else {
                 throw new IllegalStateException(
                         "Recipe ID " + recipeId
                                 + " not found for meal plan " + mealPlanId

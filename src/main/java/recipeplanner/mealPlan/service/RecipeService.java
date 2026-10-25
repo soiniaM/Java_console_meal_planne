@@ -8,12 +8,11 @@ import recipeplanner.mealPlan.repository.RecipeRepository;
 import java.util.Optional;
 
 public class RecipeService  implements IRecipeService{
-    private final IRecipeRepository recipeRepository = new RecipeRepository();
+    private final IRecipeRepository recipeRepository = RecipeRepository.getInstance();
 
     @Override
-    public Recipe createRecipe(Recipe recipe) {
-        recipeRepository.save(recipe);
-        return recipe;
+    public Recipe createRecipe(String name,String description, int service) {
+        return recipeRepository.save(new Recipe(name,service,description));
     }
 
     @Override

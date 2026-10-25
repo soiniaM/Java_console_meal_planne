@@ -7,10 +7,19 @@ import recipeplanner.mealPlan.model.MealPlan;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 
-public class MealPlanRepository implements  IMealRepository{
-   private final MealPlanCsvManager mealPlanCsvManager =new MealPlanCsvManager();
+public class MealPlanRepository implements IMealPlanRepository {
+    private final MealPlanCsvManager mealPlanCsvManager  = MealPlanCsvManager.getInstance();
+    private static MealPlanRepository instance;
+
+    private MealPlanRepository() {}
+
+    public static IMealPlanRepository getInstance() {
+        if (instance==null){
+            instance = new MealPlanRepository();
+        }
+        return instance;
+    }
 
     @Override
     public MealPlan save(MealPlan mealPlan) {

@@ -4,7 +4,7 @@ import recipeplanner.mealPlan.model.Recipe;
 
 public interface IRecipeService {
 
-    Recipe createRecipe(Recipe recipe);
+    Recipe createRecipe(String name,String description, int service);
      void delete(int recipeId);
     Recipe getRecipeByName(String name);
 }
