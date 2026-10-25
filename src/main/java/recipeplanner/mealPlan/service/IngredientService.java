@@ -6,7 +6,12 @@ import recipeplanner.mealPlan.repository.IngredientRepository;
 
 public class IngredientService implements IingredientService{
 
-    private final IingredientRepository ingredientRepository = IngredientRepository.getInstance();
+    private final IingredientRepository ingredientRepository;
+
+    public IngredientService(IingredientRepository ingredientRepository) {
+        this.ingredientRepository = ingredientRepository;
+    }
+
     @Override
     public Ingredient save(Ingredient ingredient) {
         return ingredientRepository.save(ingredient);

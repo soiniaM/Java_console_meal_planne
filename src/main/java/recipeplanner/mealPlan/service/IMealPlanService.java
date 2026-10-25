@@ -10,5 +10,5 @@ public interface IMealPlanService {
      MealPlan save(LocalDate date, int recipeId, MealType mealType);
      List<MealPlan> findBySingleDate(LocalDate date);
      List<MealPlan> findByDatesInterval(LocalDate startDate, LocalDate endDate);
-    void delete(LocalDate date, int recipeId, MealType mealType);
+    void delete( int mealPlanId);
 }
