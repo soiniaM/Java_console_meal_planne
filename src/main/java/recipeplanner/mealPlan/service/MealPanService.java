@@ -6,6 +6,7 @@ import recipeplanner.mealPlan.model.MealPlan;
 import recipeplanner.mealPlan.model.MealType;
 import recipeplanner.mealPlan.model.Recipe;
 import recipeplanner.mealPlan.repository.IMealPlanRepository;
+import recipeplanner.mealPlan.repository.IRecipeRepository;
 import recipeplanner.mealPlan.repository.MealPlanRepository;
 import recipeplanner.mealPlan.repository.RecipeRepository;
 
@@ -15,8 +16,8 @@ import java.util.Optional;
 
 public class MealPanService implements IMealPlanService{
    private final IMealPlanRepository mealRepository;
-   private final RecipeRepository recipeRepository ;
-    public MealPanService(IMealPlanRepository mealRepository, RecipeRepository recipeRepository) {
+   private final IRecipeRepository recipeRepository ;
+    public MealPanService(IMealPlanRepository mealRepository, IRecipeRepository recipeRepository) {
         this.mealRepository = mealRepository;
         this.recipeRepository = recipeRepository;
     }
