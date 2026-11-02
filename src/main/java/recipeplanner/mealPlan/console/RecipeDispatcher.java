@@ -5,14 +5,13 @@ import recipeplanner.mealPlan.ui_helper.ConsoleUI;
 
 import java.util.Scanner;
 
-public class ManageRecipeConsole {
+public class RecipeDispatcher {
 
     private final ManageRecipe manageRecipe;
-    private final Scanner scanner;
+    private final Scanner scanner = new Scanner(System.in);
 
-    public ManageRecipeConsole(ManageRecipe manageRecipe, Scanner scanner) {
+    public RecipeDispatcher(ManageRecipe manageRecipe) {
         this.manageRecipe = manageRecipe;
-        this.scanner = scanner;
     }
 
     public void manageRecipes() {

@@ -15,12 +15,8 @@ import java.util.List;
 import java.util.Optional;
 
 public class MealPanService implements IMealPlanService{
-   private final IMealPlanRepository mealRepository;
-   private final IRecipeRepository recipeRepository ;
-    public MealPanService(IMealPlanRepository mealRepository, IRecipeRepository recipeRepository) {
-        this.mealRepository = mealRepository;
-        this.recipeRepository = recipeRepository;
-    }
+   private final IMealPlanRepository mealRepository = MealPlanRepository.getInstance();
+   private final IRecipeRepository recipeRepository = RecipeRepository.getInstance() ;
 
     @Override
     public MealPlan save(LocalDate date, int recipeId, MealType mealType){

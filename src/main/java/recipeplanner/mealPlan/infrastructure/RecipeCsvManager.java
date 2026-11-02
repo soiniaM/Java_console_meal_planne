@@ -2,26 +2,37 @@ package recipeplanner.mealPlan.infrastructure;
 
 import recipeplanner.mealPlan.model.Recipe;
 
+import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
 public class RecipeCsvManager {
-    private final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/recipes.csv");
-    private static  RecipeCsvManager instance;
+    private final URL resource;
+    private final Path path;
 
-    private  RecipeCsvManager() {}
+    public RecipeCsvManager() {
+        this.resource = Objects.requireNonNull(
+                getClass()
+                        .getClassLoader()
+                        .getResource("data/recipes.csv"),
+                "recipes.csv not found in resources/data"
+        );
 
-    public static RecipeCsvManager getInstance() {
-        if (instance==null){
-            instance = new RecipeCsvManager();
+        try {
+            this.path = Paths.get(resource.toURI());
+        } catch (URISyntaxException e) {
+            throw new IllegalStateException(
+                    "Unable to resolve recipes.csv path", e
+            );
         }
-        return instance;
     }
-
     public  Set<Recipe> loadRecipesFromCsv(){
 
         Set<Recipe> recipes = new HashSet<>();
@@ -41,12 +52,13 @@ public class RecipeCsvManager {
             Recipe recipe = new Recipe(name, service, description);
             recipe.setRecipeId(recipeId);
             recipes.add(recipe);
-            System.out.println("recipe "+recipe);
+        //    System.out.println("recipe "+recipe);
         }
         return recipes;
     }
 
     public void writeRecipeInFile(Recipe recipe){
+
         if(Files.exists(path)){
             try (FileWriter writer = new FileWriter(
                     path.toFile(), true)) {
@@ -88,6 +100,26 @@ public class RecipeCsvManager {
 
         } catch (IOException e) {
             throw new RuntimeException("Error removing recipe from CSV", e);
+        }
+    }
+
+    public void saveAllRecipes(Set<Recipe> recipes) {
+        try (BufferedWriter writer = Files.newBufferedWriter(
+                path,
+                StandardCharsets.UTF_8)) {
+
+            for (Recipe recipe : recipes) {
+                writer.write(
+                        recipe.getRecipeId() + ","
+                                + recipe.getName() + ","
+                                + recipe.getService() + ","
+                                + recipe.getDescription()
+                );
+                writer.newLine();
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to save recipes to CSV.", e);
         }
     }
 }

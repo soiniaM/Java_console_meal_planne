@@ -12,19 +12,18 @@ import java.util.List;
 import java.util.Optional;
 
 public class MealPlanRepository implements IMealPlanRepository {
-    private final MealPlanCsvManager mealPlanCsvManager  = MealPlanCsvManager.getInstance();
+
+    private final MealPlanCsvManager mealPlanCsvManager  = new MealPlanCsvManager();
     private static MealPlanRepository instance;
 
     private MealPlanRepository() {}
-/*
+
     public static IMealPlanRepository getInstance() {
-        if (instance==null){
+        if (instance == null) {
             instance = new MealPlanRepository();
         }
         return instance;
     }
-
- */
 
     @Override
     public MealPlan save(MealPlan mealPlan) {
@@ -42,14 +41,13 @@ public class MealPlanRepository implements IMealPlanRepository {
 
     @Override
     public List<MealPlan> findByDatesInterval(LocalDate startDate, LocalDate endDate) {
-        List<MealPlan> matchingMeals = new ArrayList<>();
-        matchingMeals = AppData.mealPlans.stream()
+      return
+                AppData.mealPlans.stream()
                 .filter(meal -> !meal.getDate().isBefore(startDate))
                 .filter(meal -> !meal.getDate().isAfter(endDate))
                 .sorted(Comparator.comparing(MealPlan::getDate)
                         .thenComparing(MealPlan::getMealType))
                 .toList();
-        return  matchingMeals;
     }
 
     @Override

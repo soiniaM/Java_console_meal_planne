@@ -16,12 +16,12 @@ import java.util.Optional;
 import java.util.Scanner;
 
 
-public class AiManageMealPlanConsole {
+public class AiMealPlanDispatcher {
 
     private final IRecipeRepository recipeRepository = RecipeRepository.getInstance();
     private final AIMealPlanService aiMealPlanService;
 
-    public AiManageMealPlanConsole(AIMealPlanService aiMealPlanService) {
+    public AiMealPlanDispatcher(AIMealPlanService aiMealPlanService) {
         this.aiMealPlanService = aiMealPlanService;
     }
 

@@ -1,36 +1,45 @@
 package recipeplanner.mealPlan.infrastructure;
 
+import recipeplanner.mealPlan.model.Ingredient;
 import recipeplanner.mealPlan.model.MealPlan;
 import recipeplanner.mealPlan.model.MealType;
 import recipeplanner.mealPlan.model.Recipe;
 import recipeplanner.mealPlan.repository.IRecipeRepository;
 import recipeplanner.mealPlan.repository.RecipeRepository;
+import recipeplanner.mealPlan.ui_helper.ConsoleUI;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class MealPlanCsvManager {
-    private final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/meal_plans.csv");
     IRecipeRepository recipeRepository = RecipeRepository.getInstance();
 
+    private final URL resource;
+    private final Path path;
 
-    private static MealPlanCsvManager instance;
+    public MealPlanCsvManager() {
+        this.resource = Objects.requireNonNull(
+                getClass()
+                        .getClassLoader()
+                        .getResource("data/mealPlans.csv"),
+                "mealPlans.csv not found in resources/data"
+        );
 
-    private MealPlanCsvManager() {
-    }
-
-    public static MealPlanCsvManager getInstance() {
-        if (instance == null) {
-            instance = new MealPlanCsvManager();
+        try {
+            this.path = Paths.get(resource.toURI());
+        } catch (URISyntaxException e) {
+            throw new IllegalStateException(
+                    "Unable to resolve recipes.csv path", e
+            );
         }
-        return instance;
     }
 
     public List<MealPlan> loadMealPlan() {
@@ -114,4 +123,59 @@ public class MealPlanCsvManager {
             throw new RuntimeException("Error removing meal plan from CSV", e);
         }
     }
+/*
+    public static class ShoppingListManager {
+
+
+        public static void generateShoppingList(List<MealPlan> meals) {
+            // Get the recipe IDs from the planned meals
+            Set<Integer> recipeIds = meals.stream()
+                    .map(MealPlan::getRecipeId)
+                    .collect(Collectors.toSet());
+
+            Map<String, Double> quantities = AppData.ingredients.stream()
+                    // Keep ingredients belonging to planned recipes
+                    .filter(ingredient ->
+                            recipeIds.contains(ingredient.getRecipeId()))
+                    // Group by ingredient name and unit
+                    .collect(Collectors.groupingBy(
+                            ingredient ->
+                                    ingredient.getName().trim().toLowerCase()
+                                            + "|" + ingredient.getUnit()
+                                            .trim().toLowerCase(),
+                            // Sum quantities for matching ingredients and units
+                            Collectors.summingDouble(
+                                    Ingredient::getQuantity)
+                    ));
+
+            displayShoppingList(quantities);
+        }
+
+        private static void displayShoppingList(Map<String, Double> quantities) {
+            ConsoleUI.printHeader("SHOPPING LIST");
+
+            if (quantities.isEmpty()) {
+                ConsoleUI.printInfo("Your shopping list is empty.");
+                return;
+            }
+
+            System.out.printf("%-25s %-15s %-15s%n",
+                    "INGREDIENT", "QUANTITY", "UNIT");
+
+            System.out.println("-".repeat(55));
+
+            quantities.forEach((key, quantity) -> {
+                String[] parts = key.split("\\|", 2);
+
+                String ingredient = parts[0];
+                String unit = parts.length > 1 ? parts[1] : "";
+
+                System.out.printf("%-25s %-15.2f %-15s%n",
+                        ingredient, quantity, unit);
+            });
+
+            System.out.println("-".repeat(55));
+        }
+    }
+*/
 }

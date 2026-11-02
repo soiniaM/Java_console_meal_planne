@@ -4,16 +4,14 @@ import recipeplanner.mealPlan.exceptions.RecipeAlreadyExistsException;
 import recipeplanner.mealPlan.exceptions.RecipeNotFoundException;
 import recipeplanner.mealPlan.model.Recipe;
 import recipeplanner.mealPlan.repository.IRecipeRepository;
+import recipeplanner.mealPlan.repository.RecipeRepository;
 
 import java.util.Optional;
+import java.util.Set;
 
 public class RecipeService  implements IRecipeService{
-    private final IRecipeRepository recipeRepository;
 
-    public RecipeService(IRecipeRepository recipeRepository) {
-
-        this.recipeRepository = recipeRepository;
-    }
+    private final IRecipeRepository recipeRepository = RecipeRepository.getInstance();
 
     @Override
     public Recipe createRecipe(String name,String description, int service) {
@@ -40,5 +38,20 @@ public class RecipeService  implements IRecipeService{
                .orElseThrow(()->new RecipeNotFoundException(
                        "Recipe not found with Name: " + name
                ));
+    }
+
+    @Override
+    public Set<Recipe> findAll() {
+        return recipeRepository.findAll();
+    }
+
+    @Override
+    public void update(Recipe recipe) {
+      recipeRepository.update(recipe);
+    }
+
+    @Override
+    public Optional<Recipe> findById(int recipeId) {
+        return recipeRepository.findById(recipeId);
     }
 }

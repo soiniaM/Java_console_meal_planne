@@ -1,4 +1,7 @@
 package recipeplanner.mealPlan.exceptions;
 
-public class IngredientNotFoundException {
+public class IngredientNotFoundException extends RuntimeException {
+    public IngredientNotFoundException(String message) {
+        super(message);
+    }
 }

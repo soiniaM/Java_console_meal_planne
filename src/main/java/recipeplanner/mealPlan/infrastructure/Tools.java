@@ -26,7 +26,7 @@ public class Tools {
         return fileContent;
     }
 
-    public static String HOME = System.getProperty("user.home");
+  //  public static String HOME = System.getProperty("user.home");
 
 
 }
