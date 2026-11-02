@@ -1,6 +1,3 @@
-package recipeplanner.mealPlan.infrastructure;
-
-
 package recipeplanner.mealPlan.infrastructure.ai;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -16,8 +13,7 @@ import java.time.Duration;
 
 public class OllamaClient {
 
-    private static final String OLLAMA_URL =
-            "http://localhost:11434/api/chat";
+    private static final String OLLAMA_URL = "http://localhost:11434/api/chat";
 
     private static final String MODEL = "llama3.2";
 
@@ -52,7 +48,7 @@ public class OllamaClient {
         // Build the HTTP request
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(OLLAMA_URL))
-                .timeout(Duration.ofMinutes(2))
+                .timeout(Duration.ofMinutes(5))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
                 .build();

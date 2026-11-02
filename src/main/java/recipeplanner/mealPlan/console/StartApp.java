@@ -1,49 +1,106 @@
-package recipeplanner.mealPlan.ui.console;
+package recipeplanner.mealPlan.console;
+
+import org.fusesource.jansi.Ansi;
+import recipeplanner.mealPlan.infrastructure.ai.AIMealPlanValidator;
+import recipeplanner.mealPlan.infrastructure.ai.AIResponseParser;
+import recipeplanner.mealPlan.infrastructure.ai.MealPlanPromptBuilder;
+import recipeplanner.mealPlan.infrastructure.ai.OllamaClient;
+import recipeplanner.mealPlan.service.*;
+import recipeplanner.mealPlan.ui_helper.ConsoleUI;
 
 import java.util.Scanner;
 
-    public class StartApp {
+public class StartApp {
+    private final Scanner scanner = new Scanner(System.in);
 
-        public static void getMainMenu() {
-            Scanner scanner = new Scanner(System.in);
-            Dispatcher dispatcher = new Dispatcher();
+    //dependencies
+    private final IRecipeService recipeService = new RecipeService();
+    private final IingredientService ingredientService = new IngredientService();
 
-            int inputChoice;
+    private final ManageRecipe manageRecipe = new ManageRecipe(ingredientService, recipeService);
+    private final RecipeDispatcher manageRecipeDispatcher = new RecipeDispatcher(manageRecipe);
+    private final ManageMealPlan manageMealPlan = new ManageMealPlan(manageRecipe);
+    private final MealPlanDispatcher mealPlanDispatcher = new MealPlanDispatcher(manageMealPlan);
+    private final ShoppingListSDispatcher shoppingListSDispatcher = new ShoppingListSDispatcher();
+    private final AiMealPlanDispatcher aiMealPlanDispatcher = new AiMealPlanDispatcher(getAiMealPlanService());
+    private final ExpenseDispatcher expenseDispatcher = new ExpenseDispatcher();
+/*
 
-            do {
-                System.out.println("=================================");
-                System.out.println("       MEAL PLANNER APP");
-                System.out.println("=================================");
-                System.out.println();
-                System.out.println("Welcome to the Meal Planner!");
-                System.out.println();
-                System.out.println("1. Manage Recipes");
-                System.out.println("2. Manage Weekly Meal Plans");
-                System.out.println("3. View Shopping List");
-                System.out.println("4. Track Grocery Expenses");
-                System.out.println("5. AI Meal Planner");
-                System.out.println("6. View Weekly Summary");
-                System.out.println("0. Exit");
-                System.out.print("Choose an option: ");
+    private final IMealPlanRepository mealPlanRepository = MealPlanRepository.getInstance();
+    private final IingredientRepository ingredientRepository = IngredientRepository.getInstance();
+    private final IRecipeRepository recipeRepository = RecipeRepository.getInstance();
 
-                while (!scanner.hasNextInt()) {
-                    System.out.println("Invalid input. Please enter a number.");
-                    scanner.next(); // Consume invalid input
-                    System.out.print("Choose an option: ");
-                }
+*/
 
-                inputChoice = scanner.nextInt();
-                scanner.nextLine(); // Consume the newline
+    public void getMainMenu() {
+        // Scanner scanner = new Scanner(System.in);
 
-                if (inputChoice >= 0 && inputChoice <= 6) {
-                    dispatcher.dispatch(inputChoice);
-                } else {
-                    System.out.println("Invalid option. Please choose between 0 and 6.");
-                }
+        Dispatcher dispatcher = new Dispatcher(
+                manageRecipeDispatcher,
+                mealPlanDispatcher,
+                shoppingListSDispatcher,
+                aiMealPlanDispatcher,
+                expenseDispatcher
+        );
+        int inputChoice;
 
-            } while (inputChoice != 0);
+        do {
+            ConsoleUI.printHeader("RECIPE & MEAL PLANNER");
+            System.out.println(Ansi.ansi()
+                    .fg(Ansi.Color.CYAN)
+                    .a("       Plan smarter. Eat better.")
+                    .reset());
 
-            System.out.println("Thank you for using the Meal Planner!");
-            // Do not close the Scanner here if other components still use System.in.
-        }
+            System.out.println();
+
+            ConsoleUI.printOption(1, "Manage Recipes");
+            ConsoleUI.printOption(2, "Manage Weekly Meal Plans");
+            ConsoleUI.printOption(3, "View Shopping List");
+            ConsoleUI.printOption(4, "Track Grocery Expenses");
+            ConsoleUI.printOption(5, "AI Meal Planner");
+            ConsoleUI.printOption(6, "View Weekly Summary");
+            ConsoleUI.printOption(0, "Exit");
+
+            System.out.println();
+            ConsoleUI.printPrompt("Choose an option: ");
+
+            while (!scanner.hasNextInt()) {
+
+                ConsoleUI.printError(
+                        "Invalid input. Please enter a number."
+                );
+                scanner.next(); // Consume invalid input
+                ConsoleUI.printPrompt("Choose an option: ");
+            }
+
+            inputChoice = scanner.nextInt();
+            scanner.nextLine(); // Consume the newline
+
+            if (inputChoice >= 0 && inputChoice <= 6) {
+                dispatcher.dispatch(inputChoice);
+
+            } else {
+                ConsoleUI.printError(
+                        "Invalid option. Please choose between 0 and 6."
+                );
+            }
+
+        } while (inputChoice != 0);
+
+        ConsoleUI.printSuccess(
+                "\nThank you for using the Recipe & Meal Planner!"
+        );
     }
+
+    private AIMealPlanService getAiMealPlanService() {
+        OllamaClient ollamaClient = new OllamaClient();
+        MealPlanPromptBuilder mealPlanPromptBuilder = new MealPlanPromptBuilder();
+        AIResponseParser aiResponseParser = new AIResponseParser();
+        AIMealPlanValidator aiMealPlanValidator = new AIMealPlanValidator();
+        IMealPlanService iMealPlanService = new MealPanService();
+        return new AIMealPlanService(ollamaClient, mealPlanPromptBuilder,
+                aiResponseParser, aiMealPlanValidator, iMealPlanService
+        );
+
+    }
+}

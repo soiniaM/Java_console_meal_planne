@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 import static org.fusesource.jansi.Ansi.ansi;
 
-public class ManageExpenseConsole {
+public class ExpenseDispatcher {
     ;
     private final Scanner scanner = new Scanner(System.in);
     ManageExpense manageExpense = new ManageExpense();

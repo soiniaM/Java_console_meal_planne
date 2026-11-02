@@ -4,88 +4,70 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class GroceryExpense {
-
+    private  static int nextId = 1;
     private int expenseId;
     private LocalDate purchaseDate;
-    private String itemName;
-    private BigDecimal quantity;
+    private String ingredientName;
+    private double quantity;
     private String unit;
-    private BigDecimal totalCost;
-    private String store;
+    private BigDecimal price;
 
     public GroceryExpense() {
     }
 
-    public GroceryExpense(int expenseId,
-                          LocalDate purchaseDate,
-                          String itemName,
-                          BigDecimal quantity,
-                          String unit,
-                          BigDecimal totalCost,
-                          String store) {
-
-        this.expenseId = expenseId;
-        this.purchaseDate = purchaseDate;
-        this.itemName = itemName;
-        this.quantity = quantity;
+    public GroceryExpense(BigDecimal price, String unit, double quantity, String ingredientName, LocalDate purchaseDate) {
+        this.expenseId = nextId++;
+        this.price = price;
         this.unit = unit;
-        this.totalCost = totalCost;
-        this.store = store;
+        this.quantity = quantity;
+        this.ingredientName = ingredientName;
+        this.purchaseDate = purchaseDate;
+    }
+
+    public GroceryExpense(int expenseId,
+                          BigDecimal price, String unit,
+                          double quantity, String ingredientName, LocalDate purchaseDate) {
+        this.expenseId = expenseId;
+        this.price = price;
+        this.unit = unit;
+        this.quantity = quantity;
+        this.ingredientName = ingredientName;
+        this.purchaseDate = purchaseDate;
     }
 
     public int getExpenseId() {
         return expenseId;
     }
 
-    public void setExpenseId(int expenseId) {
-        this.expenseId = expenseId;
-    }
-
     public LocalDate getPurchaseDate() {
         return purchaseDate;
     }
 
-    public void setPurchaseDate(LocalDate purchaseDate) {
-        this.purchaseDate = purchaseDate;
+    public String getIngredientName() {
+        return ingredientName;
     }
 
-    public String getItemName() {
-        return itemName;
-    }
-
-    public void setItemName(String itemName) {
-        this.itemName = itemName;
-    }
-
-    public BigDecimal getQuantity() {
+    public double getQuantity() {
         return quantity;
-    }
-
-    public void setQuantity(BigDecimal quantity) {
-        this.quantity = quantity;
     }
 
     public String getUnit() {
         return unit;
     }
 
-    public void setUnit(String unit) {
-        this.unit = unit;
+    public BigDecimal getPrice() {
+        return price;
     }
 
-    public BigDecimal getTotalCost() {
-        return totalCost;
-    }
-
-    public void setTotalCost(BigDecimal totalCost) {
-        this.totalCost = totalCost;
-    }
-
-    public String getStore() {
-        return store;
-    }
-
-    public void setStore(String store) {
-        this.store = store;
+    @Override
+    public String toString() {
+        return "GroceryExpense{" +
+                "expenseId=" + expenseId +
+                ", purchaseDate=" + purchaseDate +
+                ", ingredientId=" + ingredientName +
+                ", quantity=" + quantity +
+                ", unit='" + unit + '\'' +
+                ", price=" + price +
+                '}';
     }
 }

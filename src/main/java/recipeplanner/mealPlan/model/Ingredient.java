@@ -1,17 +1,27 @@
 package recipeplanner.mealPlan.model;
 
 public class Ingredient {
-    private int recipeId;
+    private  static int nextId = 1;
     private int ingredientId;
+    private int recipeId;
     private String name;
     private double quantity;
     private String unit;
 
     public Ingredient(int recipeId,String name, double quantity, String unit) {
+        this.ingredientId= nextId++;
         this.recipeId = recipeId;
         this.name = name.trim();
         this.quantity = quantity;
         this.unit = unit.trim();
+    }
+
+    public Ingredient(int ingredientId, int recipeId,String unit, double quantity, String name) {
+        this.ingredientId = ingredientId;
+        this.unit = unit;
+        this.quantity = quantity;
+        this.name = name;
+        this.recipeId = recipeId;
     }
 
     public Ingredient() {

@@ -6,12 +6,12 @@ import java.util.Scanner;
 
 import static org.fusesource.jansi.Ansi.ansi;
 
-public class ManageMealPlanConsole {
+public class MealPlanDispatcher {
 
     private final Scanner scanner = new Scanner(System.in);
     private final ManageMealPlan manageMealPlan;
 
-    public ManageMealPlanConsole(ManageMealPlan manageMealPlan) {
+    public MealPlanDispatcher(ManageMealPlan manageMealPlan) {
         this.manageMealPlan = manageMealPlan;
     }
 

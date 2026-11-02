@@ -4,27 +4,38 @@ import recipeplanner.mealPlan.model.Ingredient;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class IngredientCsvManager {
 
-    private final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/ingredients.csv");
+    private final URL resource;
+    private final Path path;
 
-    private static IngredientCsvManager instance;
+    public IngredientCsvManager() {
+        this.resource = Objects.requireNonNull(
+                getClass()
+                        .getClassLoader()
+                        .getResource("data/ingredients.csv"),
+                "recipes.csv not found in resources/data"
+        );
 
-    private IngredientCsvManager() {}
-
-    public static IngredientCsvManager getInstance() {
-        if (instance==null){
-            instance = new IngredientCsvManager();
+        try {
+            this.path = Paths.get(resource.toURI());
+        } catch (URISyntaxException e) {
+            throw new IllegalStateException(
+                    "Unable to resolve recipes.csv path", e
+            );
         }
-        return instance;
     }
 
+    //private final Path path = Paths.get(Tools.HOME + "/Documents/DB-files/ingredients.csv");
     public List<Ingredient> loadIngredients() {
         List<Ingredient>ingredients = new ArrayList<>();
         List<String[]> rows =
@@ -38,7 +49,7 @@ public class IngredientCsvManager {
             double quantity = Double.parseDouble(parts[3].trim());
             String unit = parts[4].trim();
 
-            Ingredient ingredient = new Ingredient(recipeId, name, quantity, unit);
+            Ingredient ingredient = new Ingredient(ingredientId,recipeId, name, quantity, unit);
             ingredient.setIngredientId(ingredientId);
             ingredients.add(ingredient);
         }

@@ -1,5 +1,6 @@
 package recipeplanner.mealPlan.infrastructure;
 
+import recipeplanner.mealPlan.model.GroceryExpense;
 import recipeplanner.mealPlan.model.Ingredient;
 import recipeplanner.mealPlan.model.MealPlan;
 import recipeplanner.mealPlan.model.Recipe;
@@ -14,10 +15,13 @@ public class AppData {
     public static Set<Recipe> recipes = new HashSet<>();
     public static List<Ingredient> ingredients = new ArrayList<>();
     public static List<MealPlan> mealPlans = new ArrayList<>();
+    public static List<GroceryExpense> expenses = new ArrayList<>();
 
-    public  void loadAllDataFromFile() {
-        recipes = RecipeCsvManager.getInstance().loadRecipesFromCsv();
-        ingredients = IngredientCsvManager.getInstance().loadIngredients();
-        mealPlans = MealPlanCsvManager.getInstance().loadMealPlan();
+    public static void loadAllDataFromFile() {
+        recipes = new RecipeCsvManager().loadRecipesFromCsv();
+        ingredients = new IngredientCsvManager().loadIngredients();
+        mealPlans = new MealPlanCsvManager().loadMealPlan();
+        expenses =new ExpenseCsvManager().loadExpensesFromCsv();
+
     }
 }
